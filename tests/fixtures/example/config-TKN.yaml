@@ -1,0 +1,11 @@
+# Example config for one symbol (TKN). Every number here is a placeholder, not a tuned value:
+# set your own thresholds, caps and sizes before trading real money.
+thresholds: {midline_bps: 0.0, upper_bps: 30.0, lower_bps: 30.0, midline_window_h: 24, midline_refresh_min: 5, dual_track: false, no_loss_exit: true, exit_min_edge_bps: 1.0, take_profit_bps: 20}
+entropy: {dex: io, taker_fee_bps: 0.1, max_position_usd: 1000, max_orders_per_min: 60}
+hedge:   {taker_fee_bps: 0.0, max_position_usd: 1000, max_orders_per_min: 10}
+sizing:  {take_fraction: 0.5, max_order_notional_usd: 50, min_order_notional_usd: 11, order_margin_frac: 0.25, order_cap_frac: 0.2, dynamic: true, weights_file: weights.yaml}
+inventory: {scale_bps: 100.0, floor_frac: 0.5}
+execution: {premium_persist_sec: 0.3, cooldown_sec: 1.0, settle_timeout_sec: 5.0, leg_slippage_bps: 2.0, hedge_leg_slippage_bps: 8.0, hedge_slippage_bps: 10.0, net_tolerance_base: 0.001, max_consecutive_errors: 3, leverage: 3, max_one_leg_events: 15, hedge_quiet_sec: 0.3, chase_attempts: 2, chase_giveback_bps: 8.0, oneleg_wait_sec: 10.0, oneleg_retry_sec: 0.5, oneleg_open_edge_bps: 10.0, oneleg_abort_bps: 10.0, hedge_open_edge_bound: true, batch_legs: false, no_open_windows_et: "", no_trade_windows_et: "", io_momentum_sec: 2.0, io_momentum_bps: 1.0, use_bbo: true, reconcile_sec: 30.0, halt_resume_sec: 1800.0, entropy_first: true, entropy_data_gap_sec: 8.0, hedge_data_gap_sec: 6.0, data_lag_sec: 2.0, open_pause_misses: 2, open_pause_miss_window_sec: 300, open_pause_range_bps: 100, open_pause_range_sec: 60, open_pause_sec: 300}
+recorder: {enabled: true, csv: logs/minutes-L-TKN.csv}
+logging: {level: INFO, status_interval_sec: 30.0, trades_csv: logs/trades-TKN.csv, dashboard: false, file: logs/engine-TKN.log}
+risk: {enabled: true, gate_fail_closed: true, min_open_distance: 0.10, reserve_usd: 20, hedge_reserve_usd: 20, auto_topup: true, topup_distance: 0.08, topup_target_distance: 0.12, topup_cooldown_sec: 300}

@@ -1,0 +1,6 @@
+# Dynamic caps: cap = weight x min(Entropy equity - buffer_hl, Lighter equity - buffer_lighter) x leverage.
+# The engine re-reads this file every poll. weight 0 = close-only.
+buffer_hl: 20
+buffer_lighter: 20
+weights:
+  TKN: 0.5

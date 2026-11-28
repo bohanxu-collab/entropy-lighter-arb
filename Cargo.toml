@@ -1,0 +1,51 @@
+[package]
+name = "entropy-arb-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"          # std::fs::File::lock (flock) is used for the margin ledger
+description = "Entropy (Hyperliquid builder dex io) <-> Lighter two-venue arbitrage engine"
+publish = false
+
+[lib]
+name = "entropy_arb_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "entropy-arb-rs"
+path = "src/main.rs"
+
+# Every dependency is pinned to an exact version.
+[dependencies]
+# Runtime: single-threaded tokio + LocalSet only. "rt-multi-thread" is deliberately NOT enabled.
+tokio = { version = "=1.53.1", default-features = false, features = ["rt", "macros", "time", "sync", "signal", "net", "io-util"] }
+futures-util = { version = "=0.3.34", default-features = false, features = ["std", "sink"] }
+async-trait = "=0.1.92"
+# Websockets + HTTP, TLS via rustls with the ring provider (no openssl, no aws-lc).
+tokio-tungstenite = { version = "=0.28.0", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
+reqwest = { version = "=0.12.28", default-features = false, features = ["rustls-tls", "json"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+# Data formats
+serde_json = { version = "=1.0.150", features = ["preserve_order", "float_roundtrip"] }
+yaml-rust2 = "=0.10.4"          # event parser; config.rs builds PyYAML 1.1 scalar resolution on top
+rmp = "=0.8.15"                 # low-level msgpack writer: exact key order + smallest-int encoding for HL
+# Crypto (HL EIP-712 L1 action signing)
+k256 = { version = "=0.13.4", features = ["ecdsa"] }
+sha3 = "=0.10.9"                # Keccak256
+hex = "=0.4.3"
+getrandom = "=0.2.17"           # HL cloid random 96-bit prefix
+# Lighter Go signer (dlopen of the SDK's .so/.dylib); unsafe only in src/venue/lighter_ffi.rs
+libloading = "=0.8.9"
+# CLI, time, misc
+clap = { version = "=4.6.7", features = ["derive"] }
+chrono = { version = "=0.4.45", default-features = false, features = ["clock", "std"] }
+regex = { version = "=1.13.1", default-features = false, features = ["std", "unicode-case"] }
+dotenvy = "=0.15.7"             # LIVE mode only (.env is never read in shadow mode)
+thiserror = "=2.0.18"
+
+[dev-dependencies]
+tokio = { version = "=1.53.1", default-features = false, features = ["rt", "macros", "time", "sync", "test-util"] }
+
+[profile.release]
+opt-level = 3
+debug = 1
+panic = "unwind"

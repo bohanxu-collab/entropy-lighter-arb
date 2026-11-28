@@ -1,0 +1,11 @@
+# Hard limits the engine clamps the config to (keep this file read-only for the bot user).
+symbols:
+  TKN: {max_position_usd: 1500, max_leverage: 3}
+max_order_notional_usd: 200
+min_exit_edge_bps: 0.5
+min_open_distance: 0.07
+min_reserve_usd: 20
+allow_auto_reduce: false
+allow_dynamic_caps: true
+change_loss_budget_usd: 10
+daily_loss_stop_usd: 100
